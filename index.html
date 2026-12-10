@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>出品の役割分担</title>
+<meta name="theme-color" content="#0b5d63">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+/* VOICE: 静かな業務メモ。迷ったときに開く地図
+   IDEA: エクスプローラーのフォルダツリー
+   PICTURE: ツリーそのもの
+   COLOUR/TYPE: 白地＋深いティール1色、Noto Sans JP（なければ端末の標準フォント）
+   LAYOUT: 1列。スマホ縦向きが基本 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eeee);--sub:light-dark(#5b6266,#9aa7a9);--line:light-dark(#dfe3e4,#24302f);--acc:#0b5d63;--acc2:light-dark(#0b5d63,#5fc2c8);--soft:light-dark(#eef6f6,#13201f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding:20px 16px 8px;max-width:760px;margin:auto}
+h1{font-size:26px;line-height:1.2;margin:0 0 4px}
+.lead{color:var(--sub);font-size:14px;margin:0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;font-size:14px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+main{max-width:760px;margin:auto;padding:4px 10px 40px}
+details{margin:0}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 8px;border-radius:8px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--soft)}
+.tw{width:14px;flex:none;color:var(--sub);transition:transform .15s}
+details[open]>summary .tw{transform:rotate(90deg)}
+.ic{flex:none;width:20px;height:16px}
+.nm{font-weight:600}
+.who{font-size:12px;color:var(--sub);margin-left:auto;white-space:nowrap}
+.kids{margin-left:15px;padding-left:12px;border-left:1px solid var(--line)}
+.it{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;font-size:15px}
+.it .dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--acc2);margin-top:9px}
+.it small{display:block;color:var(--sub);font-size:13px}
+.lv0>summary{background:var(--soft);margin-top:10px}
+.lv0>summary .nm{font-size:17px}
+.tag{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:4px 7px;border-radius:5px;margin-right:7px;vertical-align:2px;white-space:nowrap}
+.tag.me{background:light-dark(#fbe3e1,#4a1f1c);color:light-dark(#a3271d,#ffb3ab)}
+.tag.chat{background:light-dark(#fbf0cf,#3d3313);color:light-dark(#7a5a00,#f2d27a)}
+.tag.auto{background:light-dark(#dff2e3,#173a22);color:light-dark(#1d6b35,#9fe0b0)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:13px;color:var(--sub)}
+footer{max-width:760px;margin:auto;padding:0 16px 32px;color:var(--sub);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>note・X 出品の役割分担</h1>
+<p class="lead">迷ったら、ここを見る。窓口はClaude。</p>
+<div class="legend"><span><span class="tag me">自分</span>自分で決める・やる</span><span><span class="tag chat">チャット</span>Claudeと決める</span><span><span class="tag auto">自動</span>AIがやる・確認だけ</span></div>
+<div class="bar"><button id="openAll">すべて開く</button><button id="closeAll">すべて閉じる</button></div>
+</header>
+<main id="tree"></main>
+<footer>最終更新：<span id="upd"></span>　｜　オフラインでも見られます</footer>
+<script>
+{
+const UPDATED='2026-12-10';
+// ここを書き換えればツリーが変わる。[名前, 補足, 子]
+const TREE=[
+ ['だれが何をやるか','',[
+  ['あなた','決める・押す',[
+   ['今週の1本を決める','月曜17:30、帰りの車でClaudeと'],
+   ['デモ動画を撮る','画面録画は自分で'],
+   ['冒頭の「言い当て3つ」を書く','自分の言葉で。オチは最後に'],
+   ['価格・出し方を決める',''],
+   ['noteの公開ボタンを押す','Claudeは下書き保存まで'],
+   ['Xの予約にGIF・動画を付ける','画像アイコンから'],
+   ['帰宅後にPCでまとめる','日中はスマホで見て手直し']
+  ]],
+  ['Claude','窓口・販売管理',[
+   ['段取りとスマホへの連絡','月曜に決める・水曜17:30に途中確認'],
+   ['note記事の文章','驚きの一文 → 動画 → 言い当て3つ → 短い説明'],
+   ['noteの下書き入力','内蔵ブラウザで下書き保存まで'],
+   ['X投稿文','1週間分をまとめて'],
+   ['Xの予約入力','本文＋URL、日付と19:00を設定'],
+   ['サムネ・記事のチェック','文字の読みやすさ、図面の写り込み'],
+   ['土曜夜にX予約の手順を案内','']
+  ]],
+  ['Google Antigravity','データ作成',[
+   ['サムネ画像','スマホからでも操作OK。でっかい文字でシンプルに'],
+   ['デモ動画の編集・GIF化','noteはGIF、XはMP4']
+  ]],
+  ['Claude Code','ツールをいじるだけ',[
+   ['ツールの修正・テスト',''],
+   ['配布zipを作る',''],
+   ['投稿セットの日付フォルダを作る',''],
+   ['このページを置き直す','中身を変えたとき']
+  ]]
+ ]],
+ ['出品までの時系列','スクリプト完成後',[
+  ['月曜','決める日',[
+   ['今週の1本を決める','17:30、帰りの車でClaudeと',null,'chat'],
+   ['価格・無料か有料かを決める','',null,'me']
+  ]],
+  ['火曜','素材の日',[
+   ['デモ動画を撮る','画面録画',null,'me'],
+   ['動画の編集・GIF化','Antigravity｜noteはGIF、XはMP4',null,'auto'],
+   ['配布zipの作成・テスト','Claude Code',null,'auto']
+  ]],
+  ['水曜','見た目の日',[
+   ['サムネを作る','Antigravity｜スマホから指示',null,'auto'],
+   ['サムネのチェック','Claude｜17:30に途中確認も',null,'chat']
+  ]],
+  ['木曜','記事の日',[
+   ['冒頭の「言い当て3つ」を書く','自分の言葉で',null,'me'],
+   ['記事の文章を組む','Claude｜驚きの一文 → 動画 → 言い当て3つ → 短い説明',null,'chat'],
+   ['X投稿文を1週間分作る','Claude',null,'chat']
+  ]],
+  ['金曜','仕上げの日',[
+   ['noteへの下書き入力','Claude｜内蔵ブラウザで下書き保存まで',null,'auto'],
+   ['下書きを確認する','スマホで',null,'me']
+  ]],
+  ['土曜','出品の日',[
+   ['noteの公開ボタンを押す','',null,'me'],
+   ['Xの予約入力','Claude｜本文＋URL、日付、19:00',null,'auto'],
+   ['予約にGIF・動画を付ける','',null,'me'],
+   ['内容を確認して予約保存','あなたのOKでClaudeが押す',null,'chat']
+  ]],
+  ['日曜〜翌週','回す',[
+   ['毎日19:00にXへ自動投稿','',null,'auto'],
+   ['1か月分たまったら反応を分析','Claudeと',null,'chat']
+  ]]
+ ]],
+ ['守るルール','',[
+  ['手を動かすのは今週の1本だけ','思いついたアイデアはメモに逃がす'],
+  ['会社の図面・データは使わない','迷ったら自分が確認'],
+  ['8割で出す','次で9割、10割と育てる'],
+  ['相談はClaudeへ','Claude Codeで販売の話を始めない']
+ ]]
+];
+const ICON={folder:'<svg class="ic" viewBox="0 0 20 16"><path d="M1 3a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#e8b84a"/><path d="M1 6h18v7a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#f4cd6a"/></svg>'};
+const TAGS={me:'自分',chat:'チャット',auto:'自動'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let n=0;
+const node=(x,lv)=>{
+ const [name,sub,kids,tag]=x;
+ if(!kids) return `<div class="it"><span class="dot"></span><div>${tag?`<span class="tag ${tag}">${TAGS[tag]}</span>`:''}${esc(name)}${sub?`<small>${esc(sub)}</small>`:''}</div></div>`;
+ const id='n'+(n++);
+ return `<details class="lv${lv}" data-id="${id}"><summary><span class="tw">▶</span>${ICON.folder}<span class="nm">${esc(name)}</span>${sub?`<span class="who">${esc(sub)}</span>`:''}</summary><div class="kids">${kids.map(k=>node(k,lv+1)).join('')}</div></details>`;
+};
+const tree=document.getElementById('tree');
+tree.innerHTML=TREE.map(x=>node(x,0)).join('');
+document.getElementById('upd').textContent=UPDATED;
+const KEY='yakuwari-open';
+let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const all=()=>[...tree.querySelectorAll('details')];
+all().forEach(d=>{d.open=saved?saved.includes(d.dataset.id):d.classList.contains('lv0')});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(all().filter(d=>d.open).map(d=>d.dataset.id)))}catch(e){}};
+tree.addEventListener('toggle',save,true);
+document.getElementById('openAll').onclick=()=>{all().forEach(d=>d.open=true);save()};
+document.getElementById('closeAll').onclick=()=>{all().forEach(d=>d.open=false);save()};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
