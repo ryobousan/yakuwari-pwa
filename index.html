@@ -34,7 +34,7 @@ summary:hover{background:var(--soft)}
 details[open]>summary .tw{transform:rotate(90deg)}
 .ic{flex:none;width:20px;height:16px}
 .nm{font-weight:600}
-.who{font-size:12px;color:var(--sub);margin-left:auto;white-space:nowrap}
+.who{font-size:12px;color:var(--sub);margin-left:auto;max-width:42%;text-align:right;line-height:1.35}
 .kids{margin-left:15px;padding-left:12px;border-left:1px solid var(--line)}
 .it{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;font-size:15px}
 .it .dot{flex:none;width:6px;height:6px;border-radius:50%;background:var(--acc2);margin-top:9px}
@@ -60,7 +60,7 @@ footer{max-width:760px;margin:auto;padding:0 16px 32px;color:var(--sub);font-siz
 <footer>最終更新：<span id="upd"></span>　｜　オフラインでも見られます</footer>
 <script>
 {
-const UPDATED='2026-12-13';
+const UPDATED='2026-12-15';
 // ここを書き換えればツリーが変わる。[名前, 補足, 子]
 const TREE=[
  ['出品までの時系列','翌週月曜の夜に出品',[
@@ -109,6 +109,32 @@ const TREE=[
    ['ZIPをPCへダウンロードする','Claudeが作ったzip',null,'me'],
    ['ZIPをClaude CodeのPWAチャットへ渡す','',null,'me'],
    ['「yakuwari-pwa をこのzipの中身に差し替えて」と頼む','数分でスマホのアプリにも反映',null,'auto']
+  ]],
+  ['note出品のデモ動画の作り方','撮る → 変換 → 合格 → 使う',[
+   ['置き場所','C:\\dev\\00＿note\\products\\<番号>_<ツール名>\\media（元の録画は media\\録画元）'],
+   ['1 撮る','火曜｜あなた',[
+    ['ダミーの住宅図面で操作する','会社の図面・階段図面は使わない',null,'me'],
+    ['画面を録画する','30秒前後。操作する部分だけを映す',null,'me'],
+    ['media\\録画元 に保存する','',null,'me']
+   ]],
+   ['2 変換する','火曜｜Gemini（Flowなど）',[
+    ['X用のMP4を作る','前後の余分を切る。30秒以内',null,'auto'],
+    ['note用のGIFを作る','10秒前後に短く、容量は軽めに',null,'auto'],
+    ['media に保存する','できた動画をあなたが保存',null,'me']
+   ]],
+   ['3 見て合格を出す','あなた',[
+    ['スマホで見て、操作が伝わるか確認','だめなら2に戻す',null,'me']
+   ]],
+   ['4 使う','金曜・月曜の夜',[
+    ['noteにGIFを入れる','金曜｜Claudeが下書きを入力、GIFの添付はあなた',null,'me'],
+    ['XにMP4を付ける','月曜の夜｜予約にあなたが付ける',null,'me']
+   ]],
+   ['手渡しのしかた','すべて media フォルダ経由',[
+    ['あなた → Gemini','録画を渡して「note用GIFとX用MP4を作って」と頼む'],
+    ['Gemini → あなた','できた動画を media に保存し、スマホで見て合格を出す'],
+    ['あなた → Claude','「動画できた」と伝えるだけ。Claudeは media にある前提で段取りする'],
+    ['Gemini → あなた','サムネはスマホに保存し、帰宅後に media へ入れる']
+   ]]
   ]]
  ]],
  ['守るルール','',[
