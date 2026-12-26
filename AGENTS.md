@@ -34,6 +34,6 @@
 
 ## 3. 技術メモ（Claude Code 向け）
 
-- 作業フォルダ: `C:\dev\00＿PWA出品\yakuwari-pwa`（GitHub `ryobousan/yakuwari-pwa`、main ブランチのルートを Pages で公開）
+- 作業フォルダ: `C:\dev\4_PWA\00＿PWA出品\yakuwari-pwa`（GitHub `ryobousan/yakuwari-pwa`、main ブランチのルートを Pages で公開）
 - 公開リポジトリなので、実物件名・顧客名・個人情報・認証情報は入れない。
 - `.gitattributes` で改行の自動変換を止めている（中身をバイト単位で保つため）。
