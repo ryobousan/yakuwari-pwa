@@ -1,5 +1,5 @@
 // 中身を変えたら VERSION を上げる（古いキャッシュが消えて新しい内容になる）
-const VERSION = 'v12-2026-12-27';
+const VERSION = 'v13-2027-01-01';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
